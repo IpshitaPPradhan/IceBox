@@ -1,0 +1,36 @@
+<graph id="S1_slice_noise_removal">
+  <version>1.0</version>
+
+  <node id="Read">
+    <operator>Read</operator>
+    <parameters>
+      <file>${input}</file>
+    </parameters>
+  </node>
+
+  <node id="BorderNoise">
+    <operator>Remove-GRD-Border-Noise</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters>
+      <selectedPolarisations>HH,HV</selectedPolarisations>
+    </parameters>
+  </node>
+
+  <node id="ThermalNoise">
+    <operator>ThermalNoiseRemoval</operator>
+    <sources><sourceProduct refid="BorderNoise"/></sources>
+    <parameters>
+      <selectedPolarisations>HH,HV</selectedPolarisations>
+      <removeThermalNoise>true</removeThermalNoise>
+    </parameters>
+  </node>
+
+  <node id="Write">
+    <operator>Write</operator>
+    <sources><sourceProduct refid="ThermalNoise"/></sources>
+    <parameters>
+      <file>${output}</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

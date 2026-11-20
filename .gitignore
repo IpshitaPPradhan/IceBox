@@ -1,0 +1,42 @@
+# .gitignore for scene-based-sea-ice-drift (rename this file to .gitignore)
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets: never commit (the pilot kept the CDSE login in configs/)
+configs/
+.cdsapirc
+.env
+id_ed25519*
+id_rsa*
+deploy_*
+*.pem
+*.key
+
+# Data and results live outside the repository
+*.zip
+*.SAFE/
+*.tif
+*.tiff
+*.nc
+*.grib
+*.grib2
+*.idx
+*.npz
+*.dim
+*.data/
+icebox_runs/
+icebox_data/
+logs/
+*.log
+*.part
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
