@@ -1,0 +1,36 @@
+name: icebox-sid
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.16
+  - pip=26.2.2
+  - setuptools=84.2.1
+  - numpy=2.5.5
+  - pandas=3.1.1
+  - scipy=1.18.1
+  - matplotlib-base=3.11.2
+  - xarray=2026.9.0
+  - netcdf4=1.7.5
+  - cfgrib=0.9.15.1
+  - eccodes=2.50.0
+  - python-eccodes=2.50.0
+  - rasterio=1.5.2
+  - rioxarray=0.23.0
+  - pyproj=3.8.0
+  - shapely=2.2.0
+  - libopencv=4.13.0=headless*
+  - py-opencv=4.13.0
+  - requests=2.34.2
+  - cdsapi=0.7.7
+  - loguru=0.8.0
+  - tqdm=4.70.1
+  - pytest=9.2.0
+  - ruff=0.17.5
+  - codespell=2.4.3
+  - flake8=7.5.0
+  - pylint=4.1.4
+  - mypy=2.4.1
+  - complexipy=9.0.0
+  - pandas-stubs=3.1.0.261029
+  - types-requests=2.33.0.20261030

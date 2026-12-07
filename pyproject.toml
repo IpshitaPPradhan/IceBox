@@ -1,0 +1,66 @@
+[project]
+name = "icebox-step1"
+version = "0.1.0"
+description = "IceBox step 1: scene-based Sentinel-1 sea ice drift dataset"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "matplotlib",
+    "xarray",
+    "netCDF4",
+    "cfgrib",
+    "eccodes",
+    "rasterio",
+    "pyproj",
+    "shapely",
+    "requests",
+    "cdsapi",
+    "opencv-python-headless<5",
+    "loguru",
+    "tqdm",
+    "rioxarray>=0.23.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+mypy_path = "src"
+
+[tool.pylint.messages_control]
+disable = [
+    "invalid-name",  # numbered task scripts (00_*.py)
+    "too-many-arguments",  # many default args are intended (constants as defaults)
+    "too-many-positional-arguments",
+    "too-many-locals",  # task scripts log many intermediate results
+]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.codespell]
+skip = "*.lock,reference_code"
+ignore-words-list = "nd"

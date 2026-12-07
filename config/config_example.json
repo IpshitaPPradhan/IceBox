@@ -1,0 +1,38 @@
+{
+  "run_name": "2019-04",
+  "period_start": "2019-04-01",
+  "period_end": "2019-05-01",
+  "search_box_lonlat": [
+    27.0,
+    81.6,
+    46.0,
+    83.95
+  ],
+  "raw_dirs": [
+    "/path/to/nbsArchive"
+  ],
+  "output_root": "/path/to/runs",
+  "snap_gpt": "~/esa-snap/bin/gpt",
+  "drift_code_dir": "../SAR-Sea-Ice-Prediction",
+  "catalogue_dir": "/path/to/inputs/catalogue",
+  "icechart_file": "/path/to/inputs/icecharts/icecharts_2011-2022.nc",
+  "carra2_dir": "/path/to/inputs/carra2",
+  "precomputed_passes_dir": "/path/to/SAR/passes",
+  "carra1_east_dir": "/path/to/CARRA1-East",
+  "pixel_m": 100.0,
+  "chip_px": 1024,
+  "chip_step_px": 128,
+  "triplet_dt_h": 24.0,
+  "triplet_tol_h": 1.0,
+  "pol_mode": "HV+HH",
+  "grid_step": 25,
+  "img_size": 25,
+  "min_border": 40,
+  "max_border": 80,
+  "quality_rh_min": 4.0,
+  "min_vectors_per_chip": 400,
+  "use_rogue_filter": false,
+  "wind_steps": 8,
+  "icechart_sic_min": 25,
+  "keep_free_gb": 50
+}
