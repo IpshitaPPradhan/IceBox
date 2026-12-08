@@ -28,15 +28,6 @@ ESA SNAP 14 (`gpt`, with the GETASSE30 DEM available offline on compute nodes) a
 [SAR-Sea-Ice-Prediction](https://github.com/Alessimc/SAR-Sea-Ice-Prediction) next to this repository, whose
 feature tracking and pattern matching code is used for the drift (`drift_code_dir` in the configuration).
 
-For the U-Net, create the second environment. On a machine without a GPU, such as a login node, tell conda
-which CUDA version the GPU nodes have, so it installs the CUDA build of PyTorch:
-
-```bash
-CONDA_OVERRIDE_CUDA=12.9 CONDA_OVERRIDE_CUDA_ARCH=8.0 mamba env create -f environment_unet.yml
-conda activate icebox-unet && pip install -e . --no-deps
-python -c "import torch; print(torch.version.cuda)"      # a CUDA version, not None
-```
-
 ## Inputs
 
 - Sentinel-1 EW GRDM 1SDH slices (SAFE zip), in an archive with day folders `<sat>/<YYYY>/<MM>/<DD>/EW`
