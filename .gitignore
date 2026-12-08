@@ -41,3 +41,4 @@ logs/
 .vscode/
 .idea/
 .DS_Store
+!config/unet_example.json

@@ -1,0 +1,64 @@
+{
+  "experiment": "unet4_base16_mse_res_blocks",
+  "output_dir": "/path/to/unet_experiments",
+  "chips_root": "/path/to/runs",
+  "runs": [
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12"
+  ],
+  "split": {
+    "mode": "blocks",
+    "fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "gap_days": 2,
+    "rotate": true
+  },
+  "sar_db_bounds": {
+    "hh": [
+      -18.88,
+      -7.12
+    ],
+    "hv": [
+      -34.88,
+      -17.88
+    ]
+  },
+  "inputs": [
+    "sar_hh_gamma0",
+    "sar_hv_gamma0",
+    "incidence_angle_deg",
+    "past_drift_u_m_s",
+    "past_drift_v_m_s",
+    "future_wind_u_m_s",
+    "future_wind_v_m_s"
+  ],
+  "target": "wind_residual",
+  "stats_max_chips": 2000,
+  "model": {
+    "base": 16,
+    "depth": 4
+  },
+  "train": {
+    "batch_size": 16,
+    "lr": 0.0003,
+    "epochs": 100,
+    "patience": 20,
+    "amp": "bf16",
+    "div_weight": 0.0,
+    "lr_factor": 0.5,
+    "lr_patience": 5
+  }
+}
